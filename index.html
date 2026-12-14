@@ -70,8 +70,8 @@
 
   /* ---------- Portada: mano, estrella, rama y pájaro ---------- */
   .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F9 100%)}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding-top:64px;padding-bottom:64px}
-  .texto-hero{max-width:600px}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr;align-items:center;padding-top:110px;padding-bottom:120px}
+  .texto-hero{max-width:620px}
   .hero h1{font-size:clamp(2.8rem,6vw,4.8rem);margin:16px 0 20px;color:var(--azul)}
   .hero h1 .marca-texto{color:var(--rojo)}
   .hero p.bajada{font-size:1.18rem;color:var(--suave);max-width:46ch;margin:0 0 30px}
@@ -84,14 +84,14 @@
   .btn.borde:hover{background:var(--papel)}
   .btn.blanco{background:#fff;color:var(--azul)}
 
-  .rama-hero{position:relative;justify-self:end;width:min(420px,100%);aspect-ratio:567/900;margin-right:-10px}
+  .rama-hero{position:absolute;z-index:0;right:-4%;top:-18%;height:142%;aspect-ratio:567/900;pointer-events:none}
   .rh{position:absolute;inset:0;-webkit-mask:var(--img-rama-hero) center/contain no-repeat;mask:var(--img-rama-hero) center/contain no-repeat;transform-origin:62% 100%}
   .rh-principal{background:linear-gradient(180deg,#5B636D 0%,#434B55 60%,#3A4149 100%);animation:crece 1.6s cubic-bezier(.2,.8,.2,1) both,mece-rama 7s 1.6s ease-in-out infinite}
   .rh-sombra{background:#F3D7DB;opacity:.75;transform:translate(-26px,10px) rotate(-7deg) scale(.96);animation:crece 1.6s .15s cubic-bezier(.2,.8,.2,1) both,mece-sombra 9s 1.6s ease-in-out infinite}
   @keyframes crece{from{clip-path:inset(100% 0 0 0);opacity:0}to{clip-path:inset(0 0 0 0)}}
   @keyframes mece-rama{0%,100%{rotate:0deg}50%{rotate:-3deg}}
   @keyframes mece-sombra{0%,100%{rotate:0deg;translate:0 0}50%{rotate:2.5deg;translate:4px -4px}}
-  @media (max-width:940px){.rama-hero{display:none}}
+  @media (max-width:940px){.rama-hero{right:-38%;top:-6%;height:112%;opacity:.35}}
   @media (max-width:940px){.hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:36px}.compo{width:min(440px,96%)}}
 
   /* Franja roja de cifras */
@@ -298,6 +298,10 @@
 
 <!-- PORTADA -->
 <section class="hero" style="padding:0">
+  <div class="rama-hero" aria-hidden="true">
+      <div class="rh rh-sombra"></div>
+      <div class="rh rh-principal"></div>
+  </div>
   <div class="wrap">
     <div class="texto-hero">
       <div class="kicker">Partido Comunista de Chile · Región de Coquimbo</div>
@@ -307,10 +311,6 @@
         <a class="btn rojo" href="#milita">Milita con nosotros →</a>
         <a class="btn borde" href="#autoridades">Nuestras autoridades</a>
       </div>
-    </div>
-    <div class="rama-hero" aria-hidden="true">
-      <div class="rh rh-sombra"></div>
-      <div class="rh rh-principal"></div>
     </div>
   </div>
 </section>
