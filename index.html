@@ -278,6 +278,9 @@
   .cuentas{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:18px 34px}
   .grupo{display:flex;flex-direction:column;gap:8px}
   .g-tit{font-family:var(--titulo);font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#FFC9CD}
+  .ig-pilar{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--linea);color:var(--azul);font-family:var(--titulo);font-weight:500;font-size:.82rem;text-decoration:none;max-width:100%;transition:border-color .2s,transform .2s}
+  .ig-pilar::before{content:"";width:14px;height:14px;flex:none;background:var(--rojo);-webkit-mask:var(--ig) center/contain no-repeat;mask:var(--ig) center/contain no-repeat}
+  .ig-pilar:hover{border-color:var(--rojo);transform:translateY(-1px)}
   .grupo a{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#fff;color:var(--azul);text-decoration:none;font-family:var(--titulo);font-weight:500;font-size:.88rem;padding:7px 13px;border-radius:999px;transition:transform .2s,background .2s}
   .grupo a::before{content:"";width:14px;height:14px;flex:none;background:var(--rojo);-webkit-mask:var(--ig) center/contain no-repeat;mask:var(--ig) center/contain no-repeat}
   .grupo a.yt::before{-webkit-mask-image:var(--yt);mask-image:var(--yt);width:16px}
@@ -375,8 +378,8 @@
     <div class="pilares rev">
       <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg></div><h3>Dirección Regional «Jorge Insunza Becker»</h3><p>Conduce el trabajo político del Partido y coordina a parlamentarios, cores, concejales y comunales.</p></div>
       <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Comunales y células</h3><p>Organización en cada comuna, del Elqui al Limarí y el Choapa.</p></div>
-      <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Juventudes Comunistas</h3><p>Las JJCC organizan a estudiantes y jóvenes trabajadores de la región. <a href="https://www.instagram.com/jjcc.regiondecoquimbo/" target="_blank" rel="noopener">@jjcc.regiondecoquimbo</a></p></div>
-      <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></div><h3>Comisión de Género</h3><p>Feminismo de clase: trabajo, cuidados y una vida libre de violencia. <a href="https://www.instagram.com/mujerescomunistascoquimbo/" target="_blank" rel="noopener">@mujerescomunistascoquimbo</a></p></div>
+      <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Juventudes Comunistas</h3><p>Las JJCC organizan a estudiantes y jóvenes trabajadores de la región.</p><a class="ig-pilar" href="https://www.instagram.com/jjcc.regiondecoquimbo/" target="_blank" rel="noopener" aria-label="Instagram @jjcc.regiondecoquimbo">@jjcc.regiondecoquimbo</a></div>
+      <div class="pilar"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></div><h3>Comisión de Género</h3><p>Feminismo de clase: trabajo, cuidados y una vida libre de violencia.</p><a class="ig-pilar" href="https://www.instagram.com/mujerescomunistascoquimbo/" target="_blank" rel="noopener" aria-label="Instagram @mujerescomunistascoquimbo">@mujerescomunistascoquimbo</a></div>
     </div>
   </div>
 </section>
