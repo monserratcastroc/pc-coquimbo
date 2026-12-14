@@ -182,7 +182,7 @@
   .enl:hover{background:var(--rojo)}
   .enl.ig{display:grid;place-items:center;width:28px;height:28px;padding:0;background:var(--rojo)}
   .enl.ig:hover{background:var(--azul-m)}
-  .enl.ig svg{width:15px;height:15px;fill:#fff}
+  .enl.ig svg{width:16px;height:16px}
   .vacio{grid-column:1/-1;text-align:center;padding:36px;border:1px dashed var(--linea);border-radius:var(--r);color:var(--suave)}
   .nota-fuente{margin-top:18px;font-size:.8rem;color:#8A9099}
 
@@ -671,18 +671,18 @@ const CONFIG = {
    Opcionales: foto: "fotos/nombre.jpg", bcn: "enlace a la reseña BCN",
    instagram: "usuario" (sin @) */
 const PERSONAS = [
-  {nombre:"Daniel Núñez Arancibia",       cargo:"Senador",                     terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Daniel_Ignacio_N%C3%BA%C3%B1ez_Arancibia", instagram:""},
-  {nombre:"Nathalie Castillo Rojas",      cargo:"Diputada",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Nathalie_Castillo_Rojas", instagram:""},
-  {nombre:"Bernardo Salinas Maya",        cargo:"Diputado",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Bernardo_Antonio_Salinas_Maya", instagram:""},
-  {nombre:"Tatiana Cortés Segovia",       cargo:"Consejera regional",          terr:"Región",    tipo:"core"},
-  {nombre:"Valeria Chacana Alarcón",      cargo:"Consejera regional por Elqui",terr:"Elqui",     tipo:"core"},
-  {nombre:"Gladys Marín Ossandón",        cargo:"Concejala",                   terr:"La Serena", tipo:"concejo"},
-  {nombre:"Rayén Pojomovsky Aliste",      cargo:"Concejala",                   terr:"La Serena", tipo:"concejo"},
+  {nombre:"Daniel Núñez Arancibia",       cargo:"Senador",                     terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Daniel_Ignacio_N%C3%BA%C3%B1ez_Arancibia", instagram:"daniel_nunez_a"},
+  {nombre:"Nathalie Castillo Rojas",      cargo:"Diputada",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Nathalie_Castillo_Rojas", instagram:"naticastillorojas"},
+  {nombre:"Bernardo Salinas Maya",        cargo:"Diputado",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Bernardo_Antonio_Salinas_Maya", instagram:"bernardosalinasmaya"},
+  {nombre:"Tatiana Cortés Segovia",       cargo:"Consejera regional por Limarí",terr:"Limarí",   tipo:"core", instagram:"taticortes_corelimari"},
+  {nombre:"Valeria Chacana Alarcón",      cargo:"Consejera regional por Elqui",terr:"Elqui",     tipo:"core", instagram:"valeria.chacana"},
+  {nombre:"Gladys Marín Ossandón",        cargo:"Concejala",                   terr:"La Serena", tipo:"concejo", instagram:"_gladysmarin_"},
+  {nombre:"Rayén Pojomovsky Aliste",      cargo:"Concejala",                   terr:"La Serena", tipo:"concejo", instagram:"rayenpojomovskyalisteconcejala"},
   {nombre:"Urbano Morales González",      cargo:"Concejal",                    terr:"La Higuera",tipo:"concejo"},
   {nombre:"Javier Cifuentes González",    cargo:"Concejal",                    terr:"Andacollo", tipo:"concejo"},
   {nombre:"Fanny Vega Araya",             cargo:"Concejala",                   terr:"Ovalle",    tipo:"concejo"},
   {nombre:"Ricardo Rojas Vergara",        cargo:"Concejal",                    terr:"Ovalle",    tipo:"concejo"},
-  {nombre:"Bernardo Leyton Lemus",        cargo:"Concejal",                    terr:"Canela",    tipo:"concejo"},
+  {nombre:"Bernardo Leyton Lemus",        cargo:"Concejal",                    terr:"Canela",    tipo:"concejo", instagram:"bernardo_leyton"},
   {nombre:"Homero Cortés Campusano",      cargo:"Concejal",                    terr:"Canela",    tipo:"concejo"},
   {nombre:"Ángel Barraza Pinto",          cargo:"Concejal",                    terr:"Salamanca", tipo:"concejo"},
   {nombre:"Álex Rojas",                   cargo:"Secretario político regional",terr:"Región",    tipo:"partido"},
@@ -693,6 +693,7 @@ const COMUNAS = ["La Serena","Coquimbo","Andacollo","La Higuera","Paihuano","Vic
   "Ovalle","Monte Patria","Combarbalá","Punitaqui","Río Hurtado",
   "Illapel","Salamanca","Los Vilos","Canela"];
 const ELQUI = ["La Serena","Coquimbo","Andacollo","La Higuera","Paihuano","Vicuña"];
+const LIMARI = ["Ovalle","Monte Patria","Combarbalá","Punitaqui","Río Hurtado"];
 
 
 /* ---------- utilidades ---------- */
@@ -703,7 +704,7 @@ const iniciales = n => { const p = n.split(" ").filter(Boolean); return (p[0][0]
 /* ---------- autoridades ---------- */
 const nAut = PERSONAS.filter(p => p.tipo !== "partido").length;
 $("#n-aut").dataset.n = nAut;
-const ICONO_IG = '<svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.8 5.5 5.5 0 0 0-3.8-1.5C15.1 2.8 8.9 2.8 7.4 2.9a5.5 5.5 0 0 0-3.8 1.5A5.4 5.4 0 0 0 2.1 8.2c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.5 5.5 0 0 0 3.8 1.5c1.5.1 7.7.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.5 5.5 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6z"/></svg>';
+const ICONO_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="#fff" stroke="none"/></svg>';
 let filtroTipo = "todo", filtroComuna = "";
 function enlaces(p){
   const l = [];
@@ -715,7 +716,7 @@ function pintar(){
   const lista = PERSONAS.filter(p => {
     if (filtroTipo !== "todo" && p.tipo !== filtroTipo) return false;
     if (!filtroComuna) return true;
-    return p.terr === filtroComuna || p.terr === "Región" || (p.terr === "Elqui" && ELQUI.includes(filtroComuna));
+    return p.terr === filtroComuna || p.terr === "Región" || (p.terr === "Elqui" && ELQUI.includes(filtroComuna)) || (p.terr === "Limarí" && LIMARI.includes(filtroComuna));
   });
   const html = lista.map((p,i) => `
     <div class="persona t-${p.tipo}" style="animation-delay:${i*40}ms">
