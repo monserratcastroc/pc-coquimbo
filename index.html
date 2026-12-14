@@ -263,6 +263,11 @@
   form.unete button{justify-self:start;border:0}
   .aviso{grid-column:1/-1;padding:14px 16px;background:#E8EEF9;border-radius:12px;font-size:.95rem;display:none}
   .aviso.ver{display:block}
+  .aviso.ok{background:#E6F4EA;color:#1D5B33}
+  .aviso.error{background:#FDECEE;color:var(--rojo-osc)}
+  .aviso a{color:inherit;font-weight:600}
+  .unete{position:relative}
+  .unete button:disabled{opacity:.7;cursor:wait}
   @media (max-width:940px){.milita .grid{grid-template-columns:1fr;gap:32px} form.unete{grid-template-columns:1fr}}
 
   /* Banda Instagram */
@@ -772,6 +777,7 @@
       </div>
       <div class="full"><label for="f-msj">Mensaje (opcional)</label><textarea id="f-msj" name="mensaje"></textarea></div>
       <label class="chk full"><input type="checkbox" id="f-ok" required> Autorizo al Partido Comunista de Chile, Región de Coquimbo, a usar estos datos solo para contactarme.</label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn rojo full" type="submit">Enviar →</button>
       <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
     </form>
@@ -997,23 +1003,40 @@ if ("IntersectionObserver" in window && !reduce) {
 }
 
 /* ---------- formulario ---------- */
-$("#unete").addEventListener("submit", e => {
+$("#unete").addEventListener("submit", async e => {
   e.preventDefault();
-  const aviso = $("#aviso"), d = Object.fromEntries(new FormData(e.target));
+  const f = e.target, aviso = $("#aviso"), btn = f.querySelector('button[type="submit"]');
+  const d = Object.fromEntries(new FormData(f));
+  aviso.classList.remove("ok","error");
+  if (d._honey) return;
   if (!d.nombre || !d.comuna || !d.correo || !$("#f-ok").checked) {
-    aviso.textContent = "Completa tu nombre, comuna y correo, y marca la autorización."; aviso.classList.add("ver"); return;
+    aviso.textContent = "Completa tu nombre, comuna y correo, y marca la autorización."; aviso.classList.add("ver","error"); return;
   }
-  const texto = `Hola, soy ${d.nombre}, de ${d.comuna}. Quiero: ${d.interes}.\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || "-"}\n${d.mensaje || ""}`;
-  if (CONFIG.whatsapp) {
-    window.open("https://wa.me/" + CONFIG.whatsapp.replace(/\D/g,"") + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
-    aviso.textContent = "Se abrió WhatsApp con tu mensaje. Solo tienes que enviarlo.";
-  } else if (CONFIG.correo) {
-    location.href = "mailto:" + CONFIG.correo + "?subject=" + encodeURIComponent("Quiero sumarme · " + d.comuna) + "&body=" + encodeURIComponent(texto);
-    aviso.textContent = "Se abrió tu correo con el mensaje listo. Solo tienes que enviarlo.";
-  } else {
-    aviso.textContent = "¡Gracias! Este formulario se habilitará muy pronto. Mientras tanto, escríbenos por Instagram: @pcregionalcoquimbo.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) {
+    aviso.textContent = "Revisa tu correo, parece que le falta algo."; aviso.classList.add("ver","error"); return;
   }
-  aviso.classList.add("ver");
+  btn.disabled = true; const txtBtn = btn.textContent; btn.textContent = "Enviando…";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/" + CONFIG.correo, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({
+        _subject: "Web PC Coquimbo · " + d.interes + " · " + d.comuna,
+        _template: "table", _replyto: d.correo,
+        Nombre: d.nombre, Comuna: d.comuna, Correo: d.correo,
+        Telefono: d.telefono || "-", Quiere: d.interes, Mensaje: d.mensaje || "-"
+      })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) === "false") throw new Error(j.message || "error");
+    f.reset();
+    aviso.textContent = "¡Gracias, " + d.nombre.split(" ")[0] + "! Recibimos tus datos y te contactaremos pronto.";
+    aviso.classList.add("ver","ok");
+  } catch (err) {
+    const texto = `Hola, soy ${d.nombre}, de ${d.comuna}. Quiero: ${d.interes}.\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || "-"}\n${d.mensaje || ""}`;
+    aviso.innerHTML = 'No pudimos enviar el formulario. Escríbenos a <a href="mailto:' + CONFIG.correo + '?subject=' + encodeURIComponent("Quiero sumarme · " + d.comuna) + '&body=' + encodeURIComponent(texto) + '">' + CONFIG.correo + '</a> o por Instagram a <a href="' + CONFIG.instagram + '" target="_blank" rel="noopener">@pcregionalcoquimbo</a>.';
+    aviso.classList.add("ver","error");
+  } finally { btn.disabled = false; btn.textContent = txtBtn; }
 });
 </script>
 </body>
