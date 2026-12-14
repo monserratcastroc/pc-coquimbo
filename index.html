@@ -839,8 +839,8 @@ const PERSONAS = [
   {nombre:"Daniel Núñez Arancibia",       cargo:"Senador",                     terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Daniel_Ignacio_N%C3%BA%C3%B1ez_Arancibia", instagram:"daniel_nunez_a"},
   {nombre:"Nathalie Castillo Rojas",      cargo:"Diputada",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Nathalie_Castillo_Rojas", instagram:"naticastillorojas"},
   {nombre:"Bernardo Salinas Maya",        cargo:"Diputado",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Bernardo_Antonio_Salinas_Maya", instagram:"bernardosalinasmaya"},
-  {nombre:"Tatiana Cortés Segovia",       cargo:"Consejera regional por Limarí",terr:"Limarí",   tipo:"core", instagram:"taticortes_corelimari"},
-  {nombre:"Valeria Chacana Alarcón",      cargo:"Consejera regional por Elqui",terr:"Elqui",     tipo:"core", instagram:"valeria.chacana"},
+  {nombre:"Tatiana Cortés Segovia",       cargo:"Consejera regional por Limarí",terr:"Limarí",   tipo:"core", core:"https://acuerdos.corecoquimbo.cl/consejeros/consejero/87/16", instagram:"taticortes_corelimari"},
+  {nombre:"Valeria Chacana Alarcón",      cargo:"Consejera regional por Elqui",terr:"Elqui",     tipo:"core", core:"https://acuerdos.corecoquimbo.cl/consejeros/consejero/101/16", instagram:"valeria.chacana"},
   {nombre:"Gladys Marín Ossandón",        cargo:"Concejala",                   terr:"La Serena", tipo:"concejo", instagram:"_gladysmarin_"},
   {nombre:"Rayén Pojomovsky Aliste",      cargo:"Concejala",                   terr:"La Serena", tipo:"concejo", instagram:"rayenpojomovskyalisteconcejala"},
   {nombre:"Urbano Morales González",      cargo:"Concejal",                    terr:"La Higuera",tipo:"concejo", instagram:"urbano_concejal"},
@@ -874,6 +874,7 @@ let filtroTipo = "todo", filtroComuna = "";
 function enlaces(p){
   const l = [];
   if (p.bcn) l.push(`<a class="enl" href="${esc(p.bcn)}" target="_blank" rel="noopener">Reseña BCN ↗</a>`);
+  if (p.core) l.push(`<a class="enl" href="${esc(p.core)}" target="_blank" rel="noopener">Ficha CORE ↗</a>`);
   if (p.instagram) l.push(`<a class="enl ig" href="https://www.instagram.com/${esc(p.instagram.replace(/^@/,""))}/" target="_blank" rel="noopener" aria-label="Instagram de ${esc(p.nombre)}">${ICONO_IG}</a>`);
   return l.length ? `<div class="enlaces">${l.join("")}</div>` : "";
 }
