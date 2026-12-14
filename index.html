@@ -177,6 +177,12 @@
   .persona h3{font-size:1.06rem}
   .persona .cargo{font-size:.9rem;color:var(--suave);line-height:1.3;margin-top:3px}
   .persona .terr{display:inline-block;margin-top:8px;font-family:var(--titulo);font-weight:500;font-size:.74rem;background:var(--papel);border:1px solid var(--linea);color:var(--azul);padding:2px 10px;border-radius:999px}
+  .enlaces{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .enl{font-family:var(--titulo);font-weight:500;font-size:.78rem;text-decoration:none;color:#fff;background:var(--azul-m);padding:4px 11px;border-radius:999px;transition:background .2s}
+  .enl:hover{background:var(--rojo)}
+  .enl.ig{display:grid;place-items:center;width:28px;height:28px;padding:0;background:var(--rojo)}
+  .enl.ig:hover{background:var(--azul-m)}
+  .enl.ig svg{width:15px;height:15px;fill:#fff}
   .vacio{grid-column:1/-1;text-align:center;padding:36px;border:1px dashed var(--linea);border-radius:var(--r);color:var(--suave)}
   .nota-fuente{margin-top:18px;font-size:.8rem;color:#8A9099}
 
@@ -662,11 +668,12 @@ const CONFIG = {
 };
 
 /* Autoridades. tipo: parlamento | core | concejo | partido
-   Para poner foto: foto: "fotos/nombre.jpg" */
+   Opcionales: foto: "fotos/nombre.jpg", bcn: "enlace a la reseña BCN",
+   instagram: "usuario" (sin @) */
 const PERSONAS = [
-  {nombre:"Daniel Núñez Arancibia",       cargo:"Senador",                     terr:"Región",    tipo:"parlamento"},
-  {nombre:"Nathalie Castillo Rojas",      cargo:"Diputada",                    terr:"Región",    tipo:"parlamento"},
-  {nombre:"Bernardo Salinas Maya",        cargo:"Diputado",                    terr:"Región",    tipo:"parlamento"},
+  {nombre:"Daniel Núñez Arancibia",       cargo:"Senador",                     terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Daniel_Ignacio_N%C3%BA%C3%B1ez_Arancibia", instagram:""},
+  {nombre:"Nathalie Castillo Rojas",      cargo:"Diputada",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Nathalie_Castillo_Rojas", instagram:""},
+  {nombre:"Bernardo Salinas Maya",        cargo:"Diputado",                    terr:"Región",    tipo:"parlamento", bcn:"https://www.bcn.cl/historiapolitica/resenas_parlamentarias/wiki/Bernardo_Antonio_Salinas_Maya", instagram:""},
   {nombre:"Tatiana Cortés Segovia",       cargo:"Consejera regional",          terr:"Región",    tipo:"core"},
   {nombre:"Valeria Chacana Alarcón",      cargo:"Consejera regional por Elqui",terr:"Elqui",     tipo:"core"},
   {nombre:"Gladys Marín Ossandón",        cargo:"Concejala",                   terr:"La Serena", tipo:"concejo"},
@@ -696,7 +703,14 @@ const iniciales = n => { const p = n.split(" ").filter(Boolean); return (p[0][0]
 /* ---------- autoridades ---------- */
 const nAut = PERSONAS.filter(p => p.tipo !== "partido").length;
 $("#n-aut").dataset.n = nAut;
+const ICONO_IG = '<svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.8 5.5 5.5 0 0 0-3.8-1.5C15.1 2.8 8.9 2.8 7.4 2.9a5.5 5.5 0 0 0-3.8 1.5A5.4 5.4 0 0 0 2.1 8.2c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.5 5.5 0 0 0 3.8 1.5c1.5.1 7.7.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.5 5.5 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6z"/></svg>';
 let filtroTipo = "todo", filtroComuna = "";
+function enlaces(p){
+  const l = [];
+  if (p.bcn) l.push(`<a class="enl" href="${esc(p.bcn)}" target="_blank" rel="noopener">Reseña BCN ↗</a>`);
+  if (p.instagram) l.push(`<a class="enl ig" href="https://www.instagram.com/${esc(p.instagram.replace(/^@/,""))}/" target="_blank" rel="noopener" aria-label="Instagram de ${esc(p.nombre)}">${ICONO_IG}</a>`);
+  return l.length ? `<div class="enlaces">${l.join("")}</div>` : "";
+}
 function pintar(){
   const lista = PERSONAS.filter(p => {
     if (filtroTipo !== "todo" && p.tipo !== filtroTipo) return false;
@@ -706,7 +720,7 @@ function pintar(){
   const html = lista.map((p,i) => `
     <div class="persona t-${p.tipo}" style="animation-delay:${i*40}ms">
       <div class="avatar">${p.foto ? `<img src="${esc(p.foto)}" alt="">` : esc(iniciales(p.nombre))}</div>
-      <div><h3>${esc(p.nombre)}</h3><div class="cargo">${esc(p.cargo)}</div><span class="terr">${esc(p.terr)}</span></div>
+      <div><h3>${esc(p.nombre)}</h3><div class="cargo">${esc(p.cargo)}</div><span class="terr">${esc(p.terr)}</span>${enlaces(p)}</div>
     </div>`).join("");
   const sinConcejo = filtroComuna && !PERSONAS.some(p => p.tipo === "concejo" && p.terr === filtroComuna);
   $("#personas").innerHTML = html + (sinConcejo && (filtroTipo === "todo" || filtroTipo === "concejo")
