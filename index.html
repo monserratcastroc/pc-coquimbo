@@ -305,6 +305,36 @@
   .redes svg{width:19px;height:19px;fill:currentColor}
   .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding:20px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#8E9AB3}
   @media (max-width:940px){footer .grid{grid-template-columns:1fr}}
+
+  /* RADIO */
+  .radio{background:var(--azul);color:#fff;position:relative;overflow:hidden;padding:0!important}
+  .radio::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 12% 50%,rgba(198,43,51,.35),transparent 70%);pointer-events:none}
+  .radio-in{position:relative;display:flex;align-items:center;gap:22px;padding-top:30px;padding-bottom:30px}
+  .radio-play{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--rojo);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(198,43,51,.45);transition:transform .2s,background .2s}
+  .radio-play:hover{transform:scale(1.06);background:var(--rojo-vivo)}
+  .radio-play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .radio-play svg{width:28px;height:28px;fill:currentColor}
+  .radio-play .i-pause,.radio.sonando .radio-play .i-play{display:none}
+  .radio.sonando .radio-play .i-pause{display:block}
+  .radio.cargando .radio-play{animation:pulso 1s ease-in-out infinite}
+  @keyframes pulso{50%{transform:scale(.93);opacity:.8}}
+  .radio-txt{flex:1;min-width:0}
+  .radio-txt h2{font-family:var(--titulo);font-size:clamp(1.25rem,2.4vw,1.6rem);margin:4px 0 2px;color:#fff}
+  .radio-estado{margin:0;color:#C9D1E0;font-size:.95rem}
+  .radio-vivo{display:inline-flex;align-items:center;gap:7px;font-family:var(--titulo);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#F3D7DB;font-weight:600}
+  .radio-vivo i{width:8px;height:8px;border-radius:50%;background:var(--rojo-vivo);box-shadow:0 0 0 0 rgba(224,54,63,.7)}
+  .radio.sonando .radio-vivo i{animation:latido 1.6s infinite}
+  @keyframes latido{70%{box-shadow:0 0 0 9px rgba(224,54,63,0)}100%{box-shadow:0 0 0 0 rgba(224,54,63,0)}}
+  .radio-eq{display:flex;align-items:flex-end;gap:4px;height:34px;flex:none}
+  .radio-eq b{width:5px;height:6px;border-radius:2px;background:#8FA6D6;transition:height .3s}
+  .radio.sonando .radio-eq b{animation:eq 1s ease-in-out infinite}
+  .radio.sonando .radio-eq b:nth-child(2){animation-delay:-.4s}.radio.sonando .radio-eq b:nth-child(3){animation-delay:-.7s}
+  .radio.sonando .radio-eq b:nth-child(4){animation-delay:-.2s}.radio.sonando .radio-eq b:nth-child(5){animation-delay:-.55s}
+  @keyframes eq{0%,100%{height:6px}50%{height:34px}}
+  .radio-web{flex:none;color:#fff;font-family:var(--titulo);font-weight:500;font-size:.9rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:9px 16px;border-radius:999px;transition:background .2s}
+  .radio-web:hover{background:rgba(255,255,255,.12)}
+  @media (max-width:700px){.radio-in{flex-wrap:wrap;gap:14px 18px}.radio-txt{flex:1 1 calc(100% - 90px)}.radio-play{width:58px;height:58px}.radio-eq{display:none}.radio-web{margin-left:76px}}
+  @media (prefers-reduced-motion:reduce){.radio *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -746,6 +776,24 @@
   </div>
 </section>
 
+<!-- RADIO -->
+<section class="radio" id="radio" aria-label="Radio Nuevo Mundo Ovalle en vivo">
+  <div class="wrap radio-in">
+    <button class="radio-play" type="button" aria-pressed="false" aria-label="Escuchar Radio Nuevo Mundo Ovalle en vivo">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <div class="radio-txt">
+      <span class="radio-vivo"><i></i>En vivo</span>
+      <h2>Radio Nuevo Mundo Ovalle</h2>
+      <p class="radio-estado">Música, noticias y voces del Limarí. Dale play y sigue navegando.</p>
+    </div>
+    <div class="radio-eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+    <a class="radio-web" href="https://www.radionuevomundodeovalle.cl/" target="_blank" rel="noopener">Sitio de la radio ↗</a>
+    <audio id="radio-audio" preload="none"></audio>
+  </div>
+</section>
+
 <!-- MEMORIA -->
 <section class="memoria" id="memoria">
   <div class="rama a" aria-hidden="true"></div><div class="rama b" aria-hidden="true"></div>
@@ -1052,6 +1100,23 @@ $("#unete").addEventListener("submit", async e => {
     aviso.classList.add("ver","error");
   } finally { btn.disabled = false; btn.textContent = txtBtn; }
 });
+
+// RADIO
+(() => {
+  const STREAM = "https://ice.aconcaguacl.tech/stream";
+  const sec = $("#radio"), btn = sec.querySelector(".radio-play"), au = $("#radio-audio"), est = sec.querySelector(".radio-estado");
+  const txt0 = est.textContent;
+  const estado = (c, t) => { sec.classList.remove("sonando","cargando"); if (c) sec.classList.add(c); est.textContent = t || txt0; btn.setAttribute("aria-pressed", c === "sonando"); };
+  btn.addEventListener("click", async () => {
+    if (!au.paused) { au.pause(); au.removeAttribute("src"); au.load(); estado(null); return; }
+    estado("cargando", "Conectando con la radio…");
+    au.src = STREAM + "?t=" + Date.now();
+    try { await au.play(); } catch (e) { estado(null, "No pudimos conectar. Intenta de nuevo o escúchala en el sitio de la radio."); }
+  });
+  au.addEventListener("playing", () => estado("sonando", "Sonando en vivo. Puedes seguir navegando."));
+  au.addEventListener("waiting", () => { if (!au.paused) estado("cargando", "Cargando…"); });
+  au.addEventListener("error", () => { if (au.getAttribute("src")) estado(null, "La transmisión no responde ahora. Intenta más tarde o escúchala en el sitio de la radio."); });
+})();
 </script>
 </body>
 </html>
