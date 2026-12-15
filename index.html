@@ -267,6 +267,8 @@
   form.unete input,form.unete select,form.unete textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #CBD2DB;background:var(--papel);border-radius:12px}
   form.unete input:focus,form.unete select:focus,form.unete textarea:focus{outline:none;border-color:var(--azul-2);background:#fff;box-shadow:0 0 0 4px rgba(43,79,163,.12)}
   form.unete textarea{min-height:96px;resize:vertical}
+  form.unete .datos-info{margin:0;font-size:.8rem;line-height:1.45;color:var(--suave)}
+  form.unete .chk a,form.unete .datos-info a{color:var(--rojo)}
   form.unete .chk{display:flex;gap:10px;align-items:flex-start;font-family:var(--cuerpo);font-size:.88rem;color:var(--suave)}
   form.unete .chk input{width:auto;margin-top:4px}
   form.unete button{justify-self:start;border:0}
@@ -883,7 +885,8 @@
         </select>
       </div>
       <div class="full"><label for="f-msj">Mensaje (opcional)</label><textarea id="f-msj" name="mensaje"></textarea></div>
-      <label class="chk full"><input type="checkbox" id="f-ok" required> Autorizo al Partido Comunista de Chile, Región de Coquimbo, a usar estos datos solo para contactarme.</label>
+      <label class="chk full"><input type="checkbox" id="f-ok" required> <span>Autorizo expresamente al Partido Comunista de Chile, a través de su Dirección Regional de Coquimbo, a usar estos datos, incluido mi interés en participar en el Partido, <b>solo para contactarme</b>. Sé que puedo retirar esta autorización cuando quiera. He leído la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+      <p class="datos-info full">Tus datos llegan al correo de la Dirección Regional mediante el servicio FormSubmit. No los vendemos ni los cedemos. Si tienes menos de 16 años, pide a tu madre, padre o tutor que nos escriba.</p>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn rojo full" type="submit">Enviar →</button>
       <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
@@ -949,12 +952,14 @@
           <li><a href="#memoria">Memoria</a></li>
           <li><a href="#milita">Milita</a></li>
           <li><a href="#redes-pc">Redes sociales</a></li>
+          <li><a href="privacidad.html">Política de privacidad</a></li>
         </ul>
       </div>
     </div>
     <div class="legal">
       <span>© <span id="anio"></span> Partido Comunista de Chile, Región de Coquimbo.</span>
       <span>★ No dejar a nadie atrás ★</span>
+      <span><a href="privacidad.html" style="color:inherit">Política de privacidad</a></span>
     </div>
   </div>
 </footer>
@@ -1177,7 +1182,8 @@ $("#unete").addEventListener("submit", async e => {
         _subject: "Web PC Coquimbo · " + d.interes + " · " + d.comuna,
         _template: "table", _replyto: d.correo,
         Nombre: d.nombre, Comuna: d.comuna, Correo: d.correo,
-        Telefono: d.telefono || "-", Quiere: d.interes, Mensaje: d.mensaje || "-"
+        Telefono: d.telefono || "-", Quiere: d.interes, Mensaje: d.mensaje || "-",
+        Autorizacion: "Sí, consentimiento expreso · política de privacidad v. 15-12-2026 · " + new Date().toLocaleString("es-CL")
       })
     });
     const j = await r.json().catch(() => ({}));
