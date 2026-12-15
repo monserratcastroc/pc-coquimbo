@@ -203,6 +203,11 @@
   .nota[data-cat="propuestas"] .pill{background:var(--azul-2)}
   .nota[data-cat="territorio"] .pill{background:var(--rosa)}
   .nota[data-cat="prensa"] .pill{background:var(--celeste)}
+  .votos{list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-direction:column;gap:6px}
+  .votos li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:var(--papel);border-radius:10px;font-size:.92rem}
+  .votos li span{font-size:.8rem;opacity:.75;display:block}
+  .votos b{font-family:var(--titulo);font-weight:600;font-size:.78rem;padding:4px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+  .votos .si{background:#2e9e57}.votos .no{background:var(--rojo)}
   .meta .medio{font-weight:500;color:var(--azul)}
   .nota h3{font-size:1.3rem}
   .nota p{margin:0;font-size:.98rem}
@@ -561,6 +566,28 @@
       <button type="button" data-f="prensa" aria-pressed="false">En la prensa</button>
     </div>
     <div class="noticias">
+
+      <article class="nota rev" data-cat="propuestas"><div class="cuerpo">
+        <div class="meta"><span class="pill">Propuesta</span><time datetime="2026-12-14">14 dic 2026</time></div>
+        <h3>¡Se logró! El IFE para cesantes se aprueba en la Cámara y pasa al Senado</h3>
+        <p>La Cámara aprobó el Ingreso Familiar de Emergencia para personas cesantes, la propuesta que impulsó el Partido Comunista. De los siete diputados de la Región de Coquimbo, seis votaron a favor.</p>
+        <details><summary>Leer más</summary><div class="completo">
+          <p>El IFE para cesantes entró como indicación al proyecto de reajuste del sector público, que ahora sigue su trámite en el Senado. Nuestra propuesta: cerca de $277 mil al mes durante tres meses para las personas desempleadas.</p>
+          <p><strong>Así votaron los diputados de la región</strong> (votaron igual en las dos votaciones del IFE):</p>
+          <ul class="votos">
+            <li><div>Nathalie Castillo<span>Partido Comunista</span></div><b class="si">A favor</b></li>
+            <li><div>Bernardo Salinas<span>Partido Comunista</span></div><b class="si">A favor</b></li>
+            <li><div>Daniel Manouchehri<span>Partido Socialista</span></div><b class="si">A favor</b></li>
+            <li><div>Carolina Tello<span>Frente Amplio</span></div><b class="si">A favor</b></li>
+            <li><div>Eileen Urqueta<span>Partido de la Gente</span></div><b class="si">A favor</b></li>
+            <li><div>Marco Antonio Sulantay<span>UDI</span></div><b class="si">A favor</b></li>
+            <li><div>Erich Grohs<span>Partido Nacional Libertario</span></div><b class="no">En contra</b></li>
+          </ul>
+          <p>Pero el Gobierno no se rinde: <strong>el ministro de Hacienda, Jorge Quiroz, hizo reserva de constitucionalidad</strong>, el primer paso para llevar el IFE al Tribunal Constitucional. Con 10% de cesantía en el país y 39.580 personas sin trabajo en la región, el Gobierno prefiere pelear en tribunales antes que ayudar a las familias.</p>
+          <p><strong>Ahora decide el Senado. ¡Defendámoslo! Comparte, conversa con tus vecinos y exige a los senadores de la región que voten a favor.</strong></p>
+          <p class="firma">Comité Regional Coquimbo</p>
+        </div></details>
+      </div></article>
 
       <article class="nota rev" data-cat="prensa"><div class="cuerpo">
         <div class="meta"><span class="pill">En la prensa</span><time datetime="2026-12-14">14 dic 2026</time><span class="medio">Radar Diario</span></div>
