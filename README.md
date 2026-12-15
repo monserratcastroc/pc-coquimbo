@@ -18,7 +18,7 @@ Sitio web regional. Es una sola página (`index.html`) con las imágenes incluid
 Al final de `index.html` está la configuración (`CONFIG`: correo, Instagram, Facebook, WhatsApp) y la lista de autoridades (`PERSONAS`).
 
 ## Botón «Apoyo esta propuesta»
-Las notas con la etiqueta *Propuesta* muestran un botón para que la gente apoye la propuesta, con un contador. Los apoyos se guardan en Cloudflare (Worker + base de datos D1, plan gratuito). Mientras `CONFIG.apoyos` esté vacío, el botón no aparece.
+Las notas con la etiqueta *Propuesta* muestran un botón para que la gente apoye la propuesta, con un contador. Los apoyos se guardan en Cloudflare (Worker + base de datos D1, plan gratuito). Ya está activo: cuenta de Cloudflare pccoquimbo05@gmail.com, Worker `apoyos-pc`, base D1 `apoyos-pc`. Si `CONFIG.apoyos` queda vacío, el botón no aparece.
 
 1. En Cloudflare: **Storage & Databases → D1 → Create** y crea una base llamada `apoyos-pc`.
 2. Abre la base, entra a **Console**, pega el contenido de `cloudflare/tablas.sql` y ejecútalo.
