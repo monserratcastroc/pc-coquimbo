@@ -16,3 +16,14 @@ Sitio web regional. Es una sola página (`index.html`) con las imágenes incluid
 
 ## Editar datos
 Al final de `index.html` está la configuración (`CONFIG`: correo, Instagram, Facebook, WhatsApp) y la lista de autoridades (`PERSONAS`).
+
+## Botón «Apoyo esta propuesta»
+Las notas con la etiqueta *Propuesta* muestran un botón para que la gente apoye la propuesta, con un contador. Los apoyos se guardan en Cloudflare (Worker + base de datos D1, plan gratuito). Mientras `CONFIG.apoyos` esté vacío, el botón no aparece.
+
+1. En Cloudflare: **Storage & Databases → D1 → Create** y crea una base llamada `apoyos-pc`.
+2. Abre la base, entra a **Console**, pega el contenido de `cloudflare/tablas.sql` y ejecútalo.
+3. **Workers & Pages → Create → Worker** (plantilla «Hello World»), nómbralo `apoyos-pc` y despliégalo. Luego **Edit code**, reemplaza todo por `cloudflare/apoyos-worker.js` y vuelve a desplegar.
+4. En el Worker: **Settings → Bindings → Add → D1 database**, nombre de variable `DB`, base `apoyos-pc`. Guarda.
+5. Copia la dirección del Worker (algo como `https://apoyos-pc.TU-CUENTA.workers.dev`) y pégala en `CONFIG.apoyos`, al final de `index.html`.
+
+Cada nueva nota de Propuesta recibe el botón sola. Para que el contador no se pierda si cambias el título, ponle un `data-id` fijo (por ejemplo `data-id="ife-cesantes"`).

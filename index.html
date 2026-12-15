@@ -208,6 +208,10 @@
   .votos li span{font-size:.8rem;opacity:.75;display:block}
   .votos b{font-family:var(--titulo);font-weight:600;font-size:.78rem;padding:4px 10px;border-radius:999px;color:#fff;white-space:nowrap}
   .votos .si{background:#2e9e57}.votos .no{background:var(--rojo)}
+  .apoyo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-family:var(--titulo);font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:999px;border:1.5px solid var(--rojo);background:#fff;color:var(--rojo);cursor:pointer;transition:background .2s,color .2s}
+  .apoyo:hover{background:var(--rosa-claro)}
+  .apoyo[aria-pressed="true"]{background:var(--rojo);color:#fff;cursor:default}
+  .apoyo .num:not(:empty){padding-left:9px;border-left:1px solid currentColor}
   .meta .medio{font-weight:500;color:var(--azul)}
   .nota h3{font-size:1.3rem}
   .nota p{margin:0;font-size:.98rem}
@@ -567,7 +571,7 @@
     </div>
     <div class="noticias">
 
-      <article class="nota rev" data-cat="propuestas"><div class="cuerpo">
+      <article class="nota rev" data-cat="propuestas" data-id="ife-cesantes"><div class="cuerpo">
         <div class="meta"><span class="pill">Propuesta</span><time datetime="2026-12-14">14 dic 2026</time></div>
         <h3>¡Se logró! El IFE para cesantes se aprueba en la Cámara y pasa al Senado</h3>
         <p>La Cámara aprobó el Ingreso Familiar de Emergencia para personas cesantes, la propuesta que impulsó el Partido Comunista. De los siete diputados de la Región de Coquimbo, seis votaron a favor.</p>
@@ -764,7 +768,7 @@
         <a class="en-prensa" href="https://g5noticias.cl/2026/11/25/por-cobros-fantasma-en-medidores-inteligentes-diputado-bernardo-salinas-propone-aumentar-atribuciones-a-sec-y-critica-ausencia-de-ministra-de-energia-en-comision/" target="_blank" rel="noopener">Leer en G5 Noticias ↗</a>
       </div></article>
 
-      <article class="nota rev" data-cat="propuestas"><div class="cuerpo">
+      <article class="nota rev" data-cat="propuestas" data-id="plan-nacional-de-empleo"><div class="cuerpo">
         <div class="meta"><span class="pill">Propuesta</span><time datetime="2026-11-24">24 nov 2026</time></div>
         <h3>Un plan nacional de empleo</h3>
         <p>En la región, 40.600 personas buscan trabajo y no lo encuentran. No se puede esperar a que el mercado se arregle solo.</p>
@@ -964,7 +968,8 @@ const CONFIG = {
   instagram: "https://www.instagram.com/pcregionalcoquimbo/",
   facebook:  "",
   x:         "",
-  whatsapp:  ""   // formato 569XXXXXXXX
+  whatsapp:  "",  // formato 569XXXXXXXX
+  apoyos:    ""   // dirección del Worker de Cloudflare que cuenta los apoyos (ver carpeta cloudflare/)
 };
 
 /* Autoridades. tipo: parlamento | core | concejo | partido
@@ -1084,6 +1089,49 @@ document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("cl
 }));
 $("#ver-mas").addEventListener("click", () => { todasVisibles = true; mostrarNotas(); });
 mostrarNotas();
+
+/* ---------- apoyos a las propuestas ----------
+   Solo se activa si CONFIG.apoyos tiene la dirección del Worker.
+   Cada nota de Propuestas usa su data-id (o, si no tiene, su título). */
+(function(){
+  if (!CONFIG.apoyos) return;
+  const API = CONFIG.apoyos.replace(/\/$/, "");
+  const slug = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+  const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const pintar = (el, n) => { el.dataset.n = n; el.textContent = n ? Number(n).toLocaleString("es-CL") : ""; };
+  const botones = {};
+  document.querySelectorAll('.nota[data-cat="propuestas"]').forEach(nota => {
+    const id = nota.dataset.id || slug(nota.querySelector("h3").textContent);
+    const ya = leer("apoyo:" + id) === "1";
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "apoyo"; b.setAttribute("aria-pressed", ya);
+    b.innerHTML = '<span aria-hidden="true">✊</span><span class="txt">' +
+      (ya ? "Apoyas esta propuesta" : "Apoyo esta propuesta") + '</span><span class="num"></span>';
+    b.addEventListener("click", async () => {
+      if (b.getAttribute("aria-pressed") === "true") return;
+      const num = b.querySelector(".num");
+      b.setAttribute("aria-pressed", "true");
+      b.querySelector(".txt").textContent = "¡Gracias por tu apoyo!";
+      guardar("apoyo:" + id, "1");
+      pintar(num, parseInt(num.dataset.n || "0", 10) + 1);
+      try {
+        const r = await fetch(API + "/?id=" + encodeURIComponent(id), { method: "POST" });
+        const d = await r.json();
+        if (d.total != null) pintar(num, d.total);
+      } catch (e) {}
+    });
+    nota.querySelector(".cuerpo").appendChild(b);
+    botones[id] = b;
+  });
+  const ids = Object.keys(botones);
+  if (!ids.length) return;
+  fetch(API + "/?ids=" + ids.join(","))
+    .then(r => r.json())
+    .then(d => { for (const id in d) if (botones[id]) pintar(botones[id].querySelector(".num"), d[id]); })
+    .catch(() => {});
+})();
 
 /* ---------- animaciones al hacer scroll ---------- */
 const fmt = n => n.toLocaleString("es-CL");
