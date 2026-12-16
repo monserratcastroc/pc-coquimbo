@@ -227,6 +227,10 @@
   .firma{font-family:var(--titulo);font-weight:700;font-size:.88rem;color:var(--azul);text-align:right}
   blockquote{margin:6px 0 12px;padding:12px 16px;border-radius:12px;background:var(--papel);border-left:4px solid var(--rojo);color:var(--azul);font-weight:500}
   .nota[hidden]{display:none}
+  .nota{scroll-margin-top:90px}
+  .nota.destacada{box-shadow:0 0 0 3px var(--rojo),0 14px 30px rgba(22,33,61,.12)}
+  .compartir{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 0;border:0;background:none;font-family:var(--titulo);font-weight:500;font-size:.85rem;color:var(--suave);cursor:pointer}
+  .compartir:hover{color:var(--rojo)}
   .prensa-det{margin-top:2px;padding-top:0!important}
   .nota details.prensa-det summary{color:var(--azul-2)}
   .prensa-det ul{list-style:none;margin:8px 0 0;padding:10px 14px;background:var(--papel);border-radius:12px;display:flex;flex-direction:column;gap:6px}
@@ -1140,6 +1144,57 @@ mostrarNotas();
     .then(r => r.json())
     .then(d => { for (const id in d) if (botones[id]) pintar(botones[id].querySelector(".num"), d[id]); })
     .catch(() => {});
+})();
+
+/* ---------- enlace propio para cada nota de Actualidad ----------
+   Cada nota recibe un id (su data-id o, si no tiene, su título) y un botón
+   «Compartir». Si alguien abre pccoquimbo.cl/#id-de-la-nota, la página va
+   directo a esa nota, la muestra aunque esté oculta y la abre. */
+(function(){
+  const slug = t => {
+    let s = t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (s.length > 60) s = s.slice(0, 60).replace(/-[^-]*$/, "");
+    return s;
+  };
+  document.querySelectorAll(".nota").forEach(n => {
+    const base = n.dataset.id || slug(n.querySelector("h3").textContent);
+    let id = base, i = 2;
+    while (document.getElementById(id)) id = base + "-" + i++;
+    n.id = id;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "compartir";
+    b.innerHTML = '<span aria-hidden="true">🔗</span><span class="txt">Compartir</span>';
+    b.addEventListener("click", async () => {
+      const url = location.origin + location.pathname + "#" + id;
+      const titulo = n.querySelector("h3").textContent.trim();
+      if (navigator.share) {
+        try { await navigator.share({ title: titulo, text: titulo + " · PC Coquimbo", url }); return; }
+        catch (e) { if (e.name === "AbortError") return; }
+      }
+      const txt = b.querySelector(".txt");
+      try { await navigator.clipboard.writeText(url); txt.textContent = "¡Enlace copiado!"; }
+      catch (e) { prompt("Copia este enlace:", url); return; }
+      setTimeout(() => { txt.textContent = "Compartir"; }, 2200);
+    });
+    n.querySelector(".cuerpo").appendChild(b);
+  });
+  function irANota(){
+    let id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    const n = id && document.getElementById(id);
+    if (!n || !n.classList.contains("nota")) return;
+    filtroNotas = "todo"; todasVisibles = true;
+    document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "todo"));
+    mostrarNotas();
+    n.classList.add("ver", "destacada");
+    const d = n.querySelector("details:not(.prensa-det)");
+    if (d) d.open = true;
+    setTimeout(() => n.classList.remove("destacada"), 3000);
+    requestAnimationFrame(() => n.scrollIntoView({ block: "start" }));
+  }
+  addEventListener("hashchange", irANota);
+  irANota();
 })();
 
 /* ---------- animaciones al hacer scroll ---------- */
