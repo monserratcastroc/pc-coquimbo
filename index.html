@@ -241,6 +241,7 @@
   .ver-mas[hidden]{display:none}
   .en-prensa{align-self:flex-start;font-family:var(--titulo);font-weight:500;font-size:.85rem;color:var(--azul-2);text-decoration:none;border-bottom:1px solid currentColor;margin-top:2px}
   .en-prensa:hover{color:var(--rojo)}
+  .nota .firma-ife{align-self:flex-start;font-size:.95rem;padding:11px 22px;margin-top:4px}
   .enl-prensa{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto}
 
   /* Memoria */
@@ -578,6 +579,23 @@
     </div>
     <div class="noticias">
 
+      <article class="nota rev" data-cat="propuestas" data-id="ife-firma"><div class="cuerpo">
+        <div class="meta"><span class="pill">Propuesta</span><time datetime="2026-12-17">17 dic 2026</time></div>
+        <h3>El Senado le cerró la puerta al IFE para cesantes. El lunes 21 vuelve a la Cámara: firma y exige</h3>
+        <p>La Cámara aprobó nuestro IFE para cesantes, pero el Gobierno pidió sacarlo y el Senado le hizo caso: 20 votos contra 15. El lunes 21 de diciembre el proyecto vuelve a la Cámara de Diputadas y Diputados.</p>
+        <a class="btn rojo firma-ife" href="https://www.ifedesempleo.cl/" target="_blank" rel="noopener">Firma aquí ↗</a>
+        <details><summary>Leer más</summary><div class="completo">
+          <p>En la Región de Coquimbo, con 9% de cesantía, así votaron nuestros senadores:</p>
+          <ul class="votos">
+            <li><div>Daniel Núñez<span>Partido Comunista</span></div><b class="si">Sí al IFE</b></li>
+            <li><div>Matías Walker<span>Demócratas</span></div><b class="no">No</b></li>
+            <li><div>Sergio Gahona<span>UDI</span></div><b class="no">No</b></li>
+          </ul>
+          <p>Nuestra propuesta: $277 mil al mes durante tres meses para personas mayores de 18 años que llevan seis meses o más sin trabajo ni cotizaciones.</p>
+          <p><strong>Firma en ifedesempleo.cl, comparte y exige a tu diputada o diputado que insista con el IFE este lunes.</strong></p>
+          <p class="firma">Comité Regional Coquimbo</p>
+        </div></details>
+      </div></article>
       <article class="nota rev" data-cat="propuestas" data-id="ife-cesantes"><div class="cuerpo">
         <div class="meta"><span class="pill">Propuesta</span><time datetime="2026-12-14">14 dic 2026</time></div>
         <h3>¡Se logró! El IFE para cesantes se aprueba en la Cámara y pasa al Senado</h3>
@@ -595,7 +613,7 @@
             <li><div>Erich Grohs<span>Partido Nacional Libertario</span></div><b class="no">En contra</b></li>
           </ul>
           <p>Pero el Gobierno no se rinde: <strong>el ministro de Hacienda, Jorge Quiroz, hizo reserva de constitucionalidad</strong>, el primer paso para llevar el IFE al Tribunal Constitucional. Con 10% de cesantía en el país y 39.580 personas sin trabajo en la región, el Gobierno prefiere pelear en tribunales antes que ayudar a las familias.</p>
-          <p><strong>Ahora decide el Senado. ¡Defendámoslo! Comparte, conversa con tus vecinos y exige a los senadores de la región que voten a favor.</strong></p>
+          <p><strong>Actualización (16 dic):</strong> el Senado dejó fuera el IFE por 20 votos contra 15. El lunes 21 vuelve a la Cámara. <a href="#ife-firma">Firma y exige aquí</a>.</p>
           <p class="firma">Comité Regional Coquimbo</p>
         </div></details>
       </div></article>
@@ -1191,7 +1209,10 @@ mostrarNotas();
     const d = n.querySelector("details:not(.prensa-det)");
     if (d) d.open = true;
     setTimeout(() => n.classList.remove("destacada"), 3000);
-    requestAnimationFrame(() => n.scrollIntoView({ block: "start" }));
+    const ir = () => n.scrollIntoView({ block: "start" });
+    requestAnimationFrame(ir);
+    // las imágenes de arriba pueden mover la página mientras cargan: volver a ubicar la nota
+    if (document.readyState !== "complete") addEventListener("load", () => setTimeout(ir, 60), { once: true });
   }
   addEventListener("hashchange", irANota);
   irANota();
