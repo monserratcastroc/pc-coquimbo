@@ -27,3 +27,6 @@ Las notas con la etiqueta *Propuesta* muestran un botón para que la gente apoye
 5. Copia la dirección del Worker (algo como `https://apoyos-pc.TU-CUENTA.workers.dev`) y pégala en `CONFIG.apoyos`, al final de `index.html`.
 
 Cada nueva nota de Propuesta recibe el botón sola. Para que el contador no se pierda si cambias el título, ponle un `data-id` fijo (por ejemplo `data-id="ife-cesantes"`).
+
+## Vista previa en WhatsApp y redes
+Cada nota tiene una página de enlace en `n/<id>/` y una imagen en `og/<id>.jpg`; el botón «Compartir» entrega ese enlace. Después de agregar o cambiar una nota hay que correr `python3 herramientas/vistas_previas.py` y subir también las carpetas `n` y `og`. Si se olvida, el enlace igual lleva a la nota, pero sin vista previa.
