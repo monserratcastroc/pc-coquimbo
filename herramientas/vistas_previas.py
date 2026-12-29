@@ -12,7 +12,7 @@ Lee index.html y crea:
                        manda al visitante a pccoquimbo.cl/#<id>
 """
 import html, io, os, pathlib, sys
-from PIL import Image
+from PIL import Image, ImageOps
 from playwright.sync_api import sync_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -128,8 +128,12 @@ def main():
         notas = pg.evaluate(NOTAS)
         pg.add_style_tag(content=CSS)
         for n in [{"id": "portada", "titulo": "", "pill": "", "img": ""}] + notas:
-            pg.evaluate(PINTAR, n)
-            im = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            foto = Image.open(RAIZ / n["img"]).convert("RGB") if n["img"] else None
+            if foto and foto.width > foto.height:  # foto horizontal: va completa, sin diseño
+                im = ImageOps.fit(foto, (1200, 630), Image.LANCZOS, centering=(0.5, 0.6))
+            else:
+                pg.evaluate(PINTAR, n)
+                im = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
             im.save(RAIZ / "og" / f"{n['id']}.jpg", quality=84, optimize=True, progressive=False)
             if n["id"] != "portada":
                 d = RAIZ / "n" / n["id"]
